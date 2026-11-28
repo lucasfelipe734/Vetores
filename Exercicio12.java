@@ -1,27 +1,17 @@
-﻿import java.util.*;
-public class Exercicio12{
-    public static void main(String[] args){
-        Scanner ler = new Scanner(System.in);
-        int a[] = new int[10];
-        int i, b, c = 0;
+import java.util.Scanner;
 
-        for(i = 0; i<10; i++){
-            System.out.println("Insira o numero da "+(i+1)+" Posição:");
-            a[i] = ler.nextInt();
+public class Exercicio12 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] values = new int[10];
+        for (int i = 0; i < values.length; i++) {
+            System.out.printf("Digite o valor %d: ", i + 1);
+            values[i] = input.nextInt();
         }
-        
-        for(i = 0, b = 9; i<10 && b>-1; i++, b--){
-            if(a[i] == a[b]){
-                c++;
-            }
+        boolean palindrome = true;
+        for (int left = 0, right = values.length - 1; left < right; left++, right--) {
+            if (values[left] != values[right]) { palindrome = false; break; }
         }
-        
-        if(c>=10){
-            System.out.println("É um Palíndromo");
-        }
-
-        else{
-            System.out.println("Não é um Palíndromo");
-        }
+        System.out.println(palindrome ? "E um palindromo." : "Nao e um palindromo.");
     }
 }

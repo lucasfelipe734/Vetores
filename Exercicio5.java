@@ -1,22 +1,31 @@
-import java.util.*;
-public class Exercicio4{
-    public static void main(String[] args){
-        Scanner ler = new Scanner(System.in);
-        int a[],i,b;
-	    a = new int [11];
-		for (i = 1;i<=10;i++) {
-			System.out.println("Digite os valores");
-			a[i] = in.nextInt();
-			
-			for (b = 1;b<=a[i];b++) {
-				if (a[i] % b == 0) {
-					
-			System.out.println(d);
-					
-		}
-			}
-		}
-	}
-}
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Scanner;
 
-        
+public class Exercicio5 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        for (int position = 1; position <= 10; position++) {
+            System.out.printf("Digite o valor %d: ", position);
+            int number = input.nextInt();
+            System.out.printf("Divisores positivos de %d: ", number);
+            if (number == 0) {
+                System.out.println("todo inteiro positivo divide zero");
+                continue;
+            }
+            long absolute = Math.abs((long) number);
+            List<Long> divisors = new ArrayList<>();
+            for (long divisor = 1; divisor <= absolute / divisor; divisor++) {
+                if (absolute % divisor == 0) {
+                    divisors.add(divisor);
+                    long pairedDivisor = absolute / divisor;
+                    if (pairedDivisor != divisor) divisors.add(pairedDivisor);
+                }
+            }
+            Collections.sort(divisors);
+            for (long divisor : divisors) System.out.print(divisor + " ");
+            System.out.println();
+        }
+    }
+}

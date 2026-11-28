@@ -1,29 +1,16 @@
-﻿import java.util.*;
-public class Exercicio13{
+import java.util.Scanner;
+
+public class Exercicio13 {
     public static void main(String[] args) {
-        Scanner ler = new Scanner(System.in);
-        int a[] = new int[10];
-        int b[] = new int[10];
-        int i;
-
-        for(i = 0; i<10; i++){
-            System.out.println("Insira o numero da "+(i+1)+" Posição");
-            a[i] = ler.nextInt();
-
-            if(a[i]%2 == 0){
-                b[i] = 1;
-            }
-
-            else{
-                b[i] = 0;
-            }
-
-            System.out.println("B[ ");
-            for(i = 0; i<10; i++){
-                System.out.printf(" %d",b[i]);
-            }
-            System.out.printf(" ]");
+        Scanner input = new Scanner(System.in);
+        int[] source = new int[10], parity = new int[10];
+        for (int i = 0; i < source.length; i++) {
+            System.out.printf("Digite o valor %d: ", i + 1);
+            source[i] = input.nextInt();
+            parity[i] = source[i] % 2 == 0 ? 1 : 0;
         }
-        
+        System.out.print("B = [");
+        for (int value : parity) System.out.print(" " + value);
+        System.out.println(" ]");
     }
 }
