@@ -1,26 +1,23 @@
-﻿import java.util.*;
-public class Exercicio11{
-    public static void main(String[] args){
-        Scanner ler = new Scanner(System.in);
-        int a[] = new int [10];
-        int i, b, c = 0;
+import java.util.Scanner;
 
-        for(i = 0; i<10; i++){
-            System.out.println("Informe o numero da" +(i+1)+"ª Posição");
-            a[i] = ler.nextInt();
+public class Exercicio11 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] values = new int[10];
+        for (int i = 0; i < values.length; i++) {
+            System.out.printf("Digite o valor da posicao %d: ", i + 1);
+            values[i] = input.nextInt();
         }
-        System.out.println("Numeros colocados");
-        System.out.println("Insira o numero a pesquisar:");
-        b = ler.nextInt();
-        
-        for(i = 0; i<10; i++){
-            if(b==a[i]){
-                r++;
-                System.out.println("Seu numero está na "+(i+1)+" posição");
+        System.out.print("Numero a pesquisar: ");
+        int target = input.nextInt();
+        int count = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == target) {
+                System.out.printf("Encontrado na posicao %d.%n", i + 1);
+                count++;
             }
         }
-        if(c==0){
-            System.out.println("Erro");
-        }
-    }   
+        if (count == 0) System.out.println("Numero nao encontrado.");
+        else System.out.printf("Total de ocorrencias: %d%n", count);
+    }
 }

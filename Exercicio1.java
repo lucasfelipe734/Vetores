@@ -1,31 +1,17 @@
-import java.util.*;
-public class Exercicio1{
-    public static void main(String[] args){
-        Scanner ler = new Scanner(System.in);
-        int a[],b[],i;
-        a = new int [6];
-        b = new int [6];
-        
-        
-            for (i = 0;i<=5;i++) {
-                System.out.println("Digite os valores ");
-                a[i] = in.nextInt();	
-            }
-            
-            
-            for (i = 0;i<=5;i++) {
-                if (a[i] % 2 == 0) {
-                    b[i] = a[i];
-                    System.out.println(b[i]);
-                }
-            }
-            
-            for (i = 0;i<=5;i++) {
-                if (a[i] % 2 != 0) {
-                    b[i] = a[i];
-                    System.out.println(b[i]);
-                }
-        
-           }
+import java.util.Scanner;
+
+public class Exercicio1 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] values = new int[6];
+        for (int i = 0; i < values.length; i++) {
+            System.out.printf("Digite o valor %d: ", i + 1);
+            values[i] = input.nextInt();
+        }
+        System.out.print("Pares: ");
+        for (int value : values) if (value % 2 == 0) System.out.print(value + " ");
+        System.out.print("\nImpares: ");
+        for (int value : values) if (value % 2 != 0) System.out.print(value + " ");
+        System.out.println();
     }
 }

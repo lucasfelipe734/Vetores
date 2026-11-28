@@ -1,27 +1,20 @@
-﻿import java.util.*;
-public class Exercicio3{
-    public static void main(String[] args){
-        Scanner ler = new Scanner(System.in);
-        int a[],i,a1,b1 = 1;
-        a = new int [11];
-        for (i = 1;i<=10;i++) {
-            System.out.println("Digite os valores");
-            a[i] = in.nextInt();
+import java.util.Scanner;
 
-            for (a1 = 0,b1 = 1;b1<=a[i];b1++) {
-                if (a[i] % b1 == 0) {
+public class Exercicio3 {
+    private static boolean isPrime(int number) {
+        if (number < 2) return false;
+        for (int divisor = 2; divisor <= number / divisor; divisor++) {
+            if (number % divisor == 0) return false;
+        }
+        return true;
+    }
 
-                    a1++;
-                }
-
-            }
-            System.out.println(d);
-            if(a1 <= 2) {
-                System.out.println("É Primo");
-            }
-            else {
-                System.out.println("Não é primo");
-            }
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        for (int position = 1; position <= 10; position++) {
+            System.out.printf("Digite o valor %d: ", position);
+            int number = input.nextInt();
+            System.out.printf("%d %s primo.%n", number, isPrime(number) ? "e" : "nao e");
         }
     }
 }
